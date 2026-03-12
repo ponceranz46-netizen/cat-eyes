@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cat Eyes Follow Mouse</title>
+<style>
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#eee;
+}
+
+.cat{
+position:relative;
+width:200px;
+height:200px;
+background:#ccc;
+border-radius:50%;
+}
+
+.eye{
+position:absolute;
+width:40px;
+height:40px;
+background:white;
+border-radius:50%;
+overflow:hidden;
+}
+
+.pupil{
+width:15px;
+height:15px;
+background:black;
+border-radius:50%;
+position:absolute;
+top:12px;
+left:12px;
+}
+
+#eye1{top:70px;left:50px;}
+#eye2{top:70px;right:50px;}
+</style>
+</head>
+
+<body>
+
+<div class="cat">
+<div id="eye1" class="eye"><div class="pupil"></div></div>
+<div id="eye2" class="eye"><div class="pupil"></div></div>
+</div>
+
+<script>
+document.addEventListener("mousemove", function(e){
+const pupils=document.querySelectorAll(".pupil");
+
+pupils.forEach(p=>{
+let x=(e.clientX/window.innerWidth)*10;
+let y=(e.clientY/window.innerHeight)*10;
+p.style.transform=`translate(${x}px,${y}px)`;
+});
+});
+</script>
+
+</body>
+</html>
